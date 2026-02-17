@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f1f5f9;
+  --color-card-base: #ffffff;
+  --color-border-divider:  #E2E8F0;
+  --color-accent: #0d9488;
+}
+
+body {
+  @apply bg-background;
+}
+
+/* @theme {
+  --color-background: #0F172A;
+  --color-card-base: #334155;
+  --color-border-divider: #475569;
+  --color-accent: #FB7185;
+} */

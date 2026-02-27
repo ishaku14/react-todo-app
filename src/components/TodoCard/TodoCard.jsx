@@ -36,7 +36,7 @@ function TodoCard({ task, id, completed, setTodos }) {
 
       <div className="flex justify-between gap-1 items-center w-full">
         <div className="text-[0.8rem] text-gray-700 font-bold">
-          <p className={ completed? "line-through": undefined }>{ task }</p>
+          <p className={ completed? "line-through text-gray-400": undefined }>{ task }</p>
         </div>
 
         <div className="text-gray-500 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">

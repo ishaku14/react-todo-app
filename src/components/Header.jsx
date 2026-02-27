@@ -1,7 +1,7 @@
 function Header() {
   return(
     <>
-      <header className="flex justify-between items-center mb-4">
+      <header className="flex justify-between items-center p-4">
         <div className="flex flex-col">
           <p className="text-black font-bold text-[24px]">My Tasks</p>
           <span className="text-gray-500 text-[10px]">

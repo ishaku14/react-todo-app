@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { SiTruenas } from "react-icons/si";
 
 function TodoInput({ todos, setTodos }) {
   const [inputText, setInputText] = useState('');
@@ -23,7 +22,7 @@ function TodoInput({ todos, setTodos }) {
 
   return (
     <>
-      <div className="mb-9">
+      <div className="mb-4 p-4">
         <div className="relative">
           <input
             className="bg-background border border-gray-200 rounded-xl p-3 placeholder:text-[0.9rem] placeholder:text-gray-400 w-full text-[0.9rem] focus:outline-2 focus:outline-accent"

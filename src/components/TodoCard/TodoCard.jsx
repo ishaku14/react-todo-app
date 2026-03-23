@@ -2,8 +2,8 @@ import ActionButton from "./TodoActionButton";
 import { AiOutlineEdit } from "react-icons/ai";
 import { FiTrash } from "react-icons/fi";
 
-function TodoCard({ task, id, completed, setTodos }) {
-
+function TodoCard({ task, id, completed, setTodos, setIsEditModalOpen, setTaskBeingEdited }) {
+  
   function toggleCompleted() {
     setTodos(prevTodos => prevTodos.map(todo => todo.id === id? 
       { ...todo, completed: !completed } : todo))
@@ -14,7 +14,10 @@ function TodoCard({ task, id, completed, setTodos }) {
   }
 
   function handleEdit() {
-    
+    setIsEditModalOpen(true);
+    setTaskBeingEdited({ task, id});
+    console.log(task, id);
+
   }
 
   return (
@@ -35,7 +38,7 @@ function TodoCard({ task, id, completed, setTodos }) {
       </label>
 
       <div className="flex justify-between gap-1 items-center w-full">
-        <div className="text-[0.8rem] text-gray-700 font-bold">
+        <div className="text-[1rem] text-gray-700 font-medium">
           <p className={ completed? "line-through text-gray-400": undefined }>{ task }</p>
         </div>
 

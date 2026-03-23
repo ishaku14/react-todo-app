@@ -1,6 +1,6 @@
 import TodoCard from "./components/TodoCard/TodoCard.jsx";
 
-function Todos({ todos, setTodos }) {
+function Todos({ todos, setTodos, setIsEditModalOpen, setTaskBeingEdited }) {
   
   return (
     <>
@@ -11,7 +11,9 @@ function Todos({ todos, setTodos }) {
             id={ todo.id }
             task={ todo.task }
             completed={ todo.completed }
-            setTodos={ setTodos } 
+            setTodos={ setTodos }
+            setIsEditModalOpen={ setIsEditModalOpen }
+            setTaskBeingEdited={ setTaskBeingEdited }
           />
 
         ))}

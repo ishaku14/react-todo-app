@@ -8,7 +8,7 @@ function TodoInput({ todos, setTodos }) {
   }
 
   function addTask() {
-    if(inputText === " ") {
+    if(inputText === '') {
       return;
     }
 
@@ -21,22 +21,20 @@ function TodoInput({ todos, setTodos }) {
   }
 
   return (
-    <>
-      <div className="mb-4 p-4">
-        <div className="relative">
-          <input
-            className="bg-background border border-gray-200 rounded-xl p-3 placeholder:text-[0.9rem] placeholder:text-gray-400 w-full text-[0.9rem] focus:outline-2 focus:outline-accent"
-            placeholder="Whant needs to be done?"
-            onChange={ getTask }
-            value={ inputText }
-          />
+    <div className="mb-4 p-4">
+      <div className="relative rounded-xl bg-background p-1 border-2 border-gray-200 focus-within:ring-2 focus-within:ring-accent">
+        <input
+          className="bg-background p-3 placeholder:text-[0.9rem] placeholder:text-gray-400 text-[0.9rem] w-[76%] outline-none"
+          placeholder="Whant needs to be done?"
+          onChange={ getTask }
+          value={ inputText }
+        />
 
-          <button className="text-[12px] text-white bg-accent px-4 py-2 rounded-md absolute bottom-1.5 right-1.5 cursor-pointer" onClick={ addTask }>
-            + Add Task
-          </button>
-        </div>
+        <button className="text-[12px] text-white bg-accent px-4 py-2 rounded-md absolute bottom-2 right-2 cursor-pointer" onClick={ addTask }>
+          + Add Task
+        </button>
       </div>
-    </>
+    </div>
   );
 }
 

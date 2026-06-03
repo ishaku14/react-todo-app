@@ -20,7 +20,7 @@ export default function EditTaskModal({ taskBeingEdited, setIsEditModalOpen, Edi
     <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-50 p-2">
       <div className="bg-white w-full max-w-105 rounded-2xl shadow-xl p-6 relative">
 
-        <button className="absolute right-4 top-4 text-gray-400 hover:text-gray-600" onClick={closeModal}>
+        <button className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 cursor-pointer" onClick={closeModal}>
           ✕
         </button>
 

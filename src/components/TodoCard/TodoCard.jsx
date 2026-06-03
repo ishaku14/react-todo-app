@@ -16,8 +16,6 @@ function TodoCard({ task, id, completed, setTodos, setIsEditModalOpen, setTaskBe
   function handleEdit() {
     setIsEditModalOpen(true);
     setTaskBeingEdited({ task, id});
-    console.log(task, id);
-
   }
 
   return (

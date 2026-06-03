@@ -8,10 +8,17 @@ import EditTaskModal from "./components/EditTaskModal.jsx";
 function App() {
   const [todos, setTodos] = useState([
     { id: 1, task: "Complete all CSC assignments", completed: false },
-    { id: 2, task: "Analyse the Crypto market", completed: false },
+    { id: 2, task: "Play football", completed: false },
   ]);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [taskBeingEdited, setTaskBeingEdited] = useState(null);
+  // const [uncompletedTasks, setUncompletedTasks] = useState(0);
+
+  // todos.forEach(todo => {
+  //   if(todo.completed) {
+  //     setUncompletedTasks(uncompletedTasks + 1)
+  //   }
+  // })
 
   const EditTask = (id, newTask) => {
     setTodos(prevTodos => prevTodos.map(todo => 

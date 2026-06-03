@@ -12,13 +12,8 @@ function App() {
   ]);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [taskBeingEdited, setTaskBeingEdited] = useState(null);
-  // const [uncompletedTasks, setUncompletedTasks] = useState(0);
-
-  // todos.forEach(todo => {
-  //   if(todo.completed) {
-  //     setUncompletedTasks(uncompletedTasks + 1)
-  //   }
-  // })
+  
+  const taskRemaining = todos.filter(todo => !todo.completed).length;
 
   const EditTask = (id, newTask) => {
     setTodos(prevTodos => prevTodos.map(todo => 
@@ -44,7 +39,7 @@ function App() {
             EditTask={EditTask}
           />
         )}
-        <Footer />
+        <Footer taskRemaining={taskRemaining}/>
       </div>
     </>
   );

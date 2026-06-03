@@ -8,7 +8,7 @@ export default function EditTaskModal({ taskBeingEdited, setIsEditModalOpen, Edi
   };
 
   const handleInputChange = (event) => {
-    setInputText(event.target.value);
+    setInputText(event.currentTarget.value);
   }
 
   const handleSaveChanges = () => {
@@ -32,8 +32,7 @@ export default function EditTaskModal({ taskBeingEdited, setIsEditModalOpen, Edi
           TASK DESCRIPTION
         </label>
 
-        <input type="text" value={inputText} className="mt-2 w-full border border-gray-200 rounded-lg px-4 py-5 outline-none focus:ring-2 focus:ring-accent font-semibold text-gray-700 bg-gray-50" onChange={handleInputChange}
-        />
+        <input type="text" value={inputText} className="mt-2 w-full border border-gray-200 rounded-lg px-4 py-5 outline-none focus:ring-2 focus:ring-accent font-semibold text-gray-700 bg-gray-50" onChange={handleInputChange} />
 
         <div className="flex justify-end gap-4 mt-6">
           <button className=" cursor-pointer hover:bg-gray-100 px-5 py-2.5 rounded-lg font-medium text-gray-600" onClick={closeModal}>

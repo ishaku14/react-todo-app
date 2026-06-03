@@ -1,16 +1,29 @@
 import ActionButton from "./TodoActionButton";
+import supabase from "../../supabase-client";
 import { AiOutlineEdit } from "react-icons/ai";
 import { FiTrash } from "react-icons/fi";
 
 function TodoCard({ task, id, isCompleted, setTodos, setIsEditModalOpen, setTaskBeingEdited }) {
   
-  function toggleCompleted() {
-    setTodos(prevTodos => prevTodos.map(todo => todo.id === id? 
+  async function toggleCompleted() {
+    const { error } = await supabase.from("Todos").update({ is_completed: !isCompleted }).eq("id", id);
+
+    if(error) {
+      console.log("Error Toggling task: ", error);
+    } else {
+      setTodos(prevTodos => prevTodos.map(todo => todo.id === id? 
       { ...todo, isCompleted: !isCompleted } : todo))
+    }
   }
 
-  function handleDelete() {
-    setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
+  async function handleDelete() {
+    const { error } = await supabase.from("Todos").delete().eq("id", id);
+
+    if(error) {
+      console.log("Error deleting task: ", error);
+    } else {
+      setTodos((prevTodos) => prevTodos.filter(todo => todo.id !== id));
+    }
   }
 
   function handleEdit() {

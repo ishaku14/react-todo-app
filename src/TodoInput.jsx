@@ -1,23 +1,31 @@
 import { useState } from "react";
+import supabase from './supabase-client';
 
-function TodoInput({ todos, setTodos }) {
+function TodoInput({ setTodos }) {
   const [inputText, setInputText] = useState('');
 
   function getTask(event) {
     setInputText(event.target.value);
   }
 
-  function addTask() {
+  async function addTask() {
     if(inputText === '') {
       return;
     }
 
-    setTodos([
-      ...todos,
-      { id: crypto.randomUUID(), task: inputText, isCompleted: false }
-    ])
+    const newTodoData = {
+      task: inputText,
+      is_completed: false,
+    };
 
-    setInputText('')
+    const { data, error } = await supabase.from("Todos").insert(newTodoData).select().single();
+
+    if(error) {
+      console.log("Error adding task: ", error);
+    } else {
+      setTodos(prevTodos => [...prevTodos, data]);
+      setInputText('');
+    }
   }
 
   function handleInputKeydown(event) {

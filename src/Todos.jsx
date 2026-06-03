@@ -10,7 +10,7 @@ function Todos({ todos, setTodos, setIsEditModalOpen, setTaskBeingEdited }) {
             key={ todo.id }
             id={ todo.id }
             task={ todo.task }
-            completed={ todo.completed }
+            isCompleted={ todo.isCompleted }
             setTodos={ setTodos }
             setIsEditModalOpen={ setIsEditModalOpen }
             setTaskBeingEdited={ setTaskBeingEdited }

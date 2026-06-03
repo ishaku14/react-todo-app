@@ -14,7 +14,7 @@ function TodoInput({ todos, setTodos }) {
 
     setTodos([
       ...todos,
-      { id: crypto.randomUUID(), task: inputText, completed: false }
+      { id: crypto.randomUUID(), task: inputText, isCompleted: false }
     ])
 
     setInputText('')

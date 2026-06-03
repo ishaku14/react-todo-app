@@ -7,13 +7,13 @@ import EditTaskModal from "./components/EditTaskModal.jsx";
 
 function App() {
   const [todos, setTodos] = useState([
-    { id: 1, task: "Complete all CSC assignments", completed: false },
-    { id: 2, task: "Play football", completed: false },
+    { id: 1, task: "Complete all CSC assignments", isCompleted: false },
+    { id: 2, task: "Play football", isCompleted: false },
   ]);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [taskBeingEdited, setTaskBeingEdited] = useState(null);
   
-  const taskRemaining = todos.filter(todo => !todo.completed).length;
+  const taskRemaining = todos.filter(todo => !todo.isCompleted).length;
 
   const EditTask = (id, newTask) => {
     setTodos(prevTodos => prevTodos.map(todo => 

@@ -2,11 +2,11 @@ import ActionButton from "./TodoActionButton";
 import { AiOutlineEdit } from "react-icons/ai";
 import { FiTrash } from "react-icons/fi";
 
-function TodoCard({ task, id, completed, setTodos, setIsEditModalOpen, setTaskBeingEdited }) {
+function TodoCard({ task, id, isCompleted, setTodos, setIsEditModalOpen, setTaskBeingEdited }) {
   
   function toggleCompleted() {
     setTodos(prevTodos => prevTodos.map(todo => todo.id === id? 
-      { ...todo, completed: !completed } : todo))
+      { ...todo, isCompleted: !isCompleted } : todo))
   }
 
   function handleDelete() {
@@ -21,7 +21,7 @@ function TodoCard({ task, id, completed, setTodos, setIsEditModalOpen, setTaskBe
   return (
     <div className="flex items-center group gap-3 bg-background border border-gray-200 px-4 py-8 rounded-xl hover:bg-card-base hover:border-accent transition-border duration-300 transition-colors">
       <label className="cursor-pointer select-none">
-        <input type="checkbox" className="peer hidden" checked={ completed } onChange={ toggleCompleted } />
+        <input type="checkbox" className="peer hidden" checked={ isCompleted } onChange={ toggleCompleted } />
         <span className="w-5 h-5 border border-gray-300 rounded-full flex items-center justify-center peer-checked:bg-accent peer-checked:border-accent transition-colors duration-200">
           <svg
             className="hidden w-3 h-3 text-white peer-checked:block"
@@ -37,7 +37,7 @@ function TodoCard({ task, id, completed, setTodos, setIsEditModalOpen, setTaskBe
 
       <div className="flex justify-between gap-1 items-center w-full">
         <div className="text-[1rem] text-gray-700 font-medium">
-          <p className={ completed? "line-through text-gray-400": undefined }>{ task }</p>
+          <p className={ isCompleted? "line-through text-gray-400": undefined }>{ task }</p>
         </div>
 
         <div className="text-gray-500 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
